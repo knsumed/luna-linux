@@ -108,6 +108,11 @@ main { flex: 1 0 auto; width: 100%; }
 .top nav a[aria-current="page"] { background: var(--periwinkle); color: var(--night); }
 .page { display: none; }
 .page.on { display: block; }
+.download { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 16px 24px; border-radius: 6px; background: var(--periwinkle); color: var(--night); font: 600 16px/1 var(--mono); text-decoration: none; }
+.download:hover { background: var(--moon); color: var(--night); }
+.download small { font: 400 13px/1 var(--mono); opacity: .75; }
+.pagehead .dlmeta, .dlmeta { margin-top: 14px; font: 400 14px/1.6 var(--mono); color: var(--soft); }
+.pagehead .dlmeta code, .dlmeta code { color: var(--moonlight); word-break: break-all; }
 .pagehead { padding: 56px 0 36px; }
 .pagehead h1 { font-size: clamp(48px, 7.5vw, 88px); line-height: .95; }
 .pagehead p { margin-top: 18px; font: 500 clamp(20px, 2.2vw, 24px)/1.35 var(--display); color: var(--moon); }
@@ -143,7 +148,8 @@ ol.build { margin: 0; padding-left: 22px; max-width: 66ch; display: grid; gap: 1
       <h1>Luna</h1>
       <p class="lede">A small Linux for the night. No systemd, your choice of init, installed from the console.</p>
       <p>Luna is built on Artix Linux and inspired by Princess Luna. The ISO carries only what it needs to boot and install; your desktop is downloaded fresh while it installs.</p>
-      <div class="status">In development. Build the ISO from source.</div>
+      <div class="status">In development. Version 0.1.0 is out.</div>
+      <a class="download" href="https://github.com/knsumed/luna-linux/releases/download/v0.1.0/luna-20261213-x86_64.iso">Download Luna 0.1.0 <small>ISO · 1.25 GB</small></a>
     </div>
     <div class="moon"><img src="logo.png" alt="Luna logo: a crescent moon on a dark indigo cloud" width="820" height="936"></div>
   </header>
@@ -290,10 +296,20 @@ ol.build { margin: 0; padding-left: 22px; max-width: 66ch; display: grid; gap: 1
 </div>
 
 <div class="page" id="p-get-luna">
-  <header class="pagehead"><div class="eyebrow">Get Luna</div><h1>Build the ISO yourself</h1>
-  <p>Luna is in development and there is no download yet. The ISO builds from the source in a few minutes, and boots to the installer on its own.</p></header>
+  <header class="pagehead"><div class="eyebrow">Get Luna</div><h1>Download Luna</h1>
+  <p>Luna is in development. Version 0.1.0 boots to the installer on its own, in BIOS and UEFI.</p>
+  <a class="download" href="https://github.com/knsumed/luna-linux/releases/download/v0.1.0/luna-20261213-x86_64.iso">Download Luna 0.1.0 <small>ISO · x86_64 · 1.25 GB</small></a>
+  <p class="dlmeta">sha256: <code>809e81456f453a42003b43b962587750bed4d5dca652fabfc1d85d69ebc8e6d2</code><br>
+  <a href="https://github.com/knsumed/luna-linux/releases/download/v0.1.0/luna-20261213-x86_64.iso.sha256">sha256 file</a> · <a href="https://github.com/knsumed/luna-linux/releases/tag/v0.1.0">Release notes</a></p></header>
   <section>
-    <h2>Build the ISO</h2>
+    <h2>Write it to a USB stick</h2>
+    <p class="intro">Check the download, then write it to a USB stick of 2 GB or more. Everything on the stick is erased. Replace <code>/dev/sdX</code> with your stick.</p>
+    <div class="term"><pre>sha256sum -c luna-20261213-x86_64.iso.sha256
+sudo dd if=luna-20261213-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</pre></div>
+    <p class="note">On Windows or macOS, a tool such as Ventoy, Rufus or balenaEtcher works too.</p>
+  </section>
+  <section>
+    <h2>Or build the ISO yourself</h2>
     <p class="intro">On a Linux machine, as root, with <code>xorriso</code>, <code>squashfs-tools</code>, <code>go</code> and <code>curl</code> installed:</p>
     <div class="term"><pre>git clone https://github.com/knsumed/luna-linux
 cd luna-linux
