@@ -16,16 +16,16 @@ type Desktop struct {
 }
 
 var desktops = []Desktop{
-	{"plasma", "KDE Plasma", "Full modern desktop, highly configurable. Wayland.", "plasma-desktop konsole dolphin", false, false},
+	{"plasma", "KDE Plasma", "Full modern desktop, highly configurable. Wayland.", "plasma-desktop plasma-nm konsole dolphin", false, false},
 	{"gnome", "GNOME", "Full, clean desktop. Wayland.", "gnome", false, false},
-	{"xfce", "XFCE", "Light, classic desktop. X11.", "xfce4 xfce4-goodies", true, false},
-	{"lxqt", "LXQt", "Very light Qt desktop. X11.", "lxqt", true, false},
-	{"cinnamon", "Cinnamon", "Classic desktop, Windows-like. X11.", "cinnamon", true, false},
-	{"mate", "MATE", "Traditional, light desktop. X11.", "mate mate-extra", true, false},
-	{"i3", "i3", "Simple, popular tiling WM. X11.", "i3-wm i3status dmenu feh", true, true},
-	{"bspwm", "bspwm", "Minimal tiling WM driven by sxhkd. X11.", "bspwm sxhkd dmenu feh", true, true},
-	{"sway", "sway", "i3-compatible tiling WM. Wayland.", "sway swaybg waybar wofi foot", false, true},
-	{"hyprland", "Hyprland", "Animated, modern tiling WM. Wayland.", "hyprland waybar wofi kitty swaybg", false, true},
+	{"xfce", "XFCE", "Light, classic desktop. X11.", "xfce4 xfce4-goodies network-manager-applet", true, false},
+	{"lxqt network-manager-applet", "LXQt", "Very light Qt desktop. X11.", "lxqt", true, false},
+	{"cinnamon network-manager-applet", "Cinnamon", "Classic desktop, Windows-like. X11.", "cinnamon", true, false},
+	{"mate", "MATE", "Traditional, light desktop. X11.", "mate mate-extra network-manager-applet", true, false},
+	{"i3", "i3", "Simple, popular tiling WM. X11.", "i3-wm i3status dmenu feh network-manager-applet", true, true},
+	{"bspwm", "bspwm", "Minimal tiling WM driven by sxhkd. X11.", "bspwm sxhkd dmenu feh network-manager-applet", true, true},
+	{"sway", "sway", "i3-compatible tiling WM. Wayland.", "sway swaybg waybar wofi foot network-manager-applet", false, true},
+	{"hyprland", "Hyprland", "Animated, modern tiling WM. Wayland.", "hyprland waybar wofi kitty swaybg network-manager-applet", false, true},
 }
 
 func selectedDesktops(c *Config) []Desktop {

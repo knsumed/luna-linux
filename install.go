@@ -191,6 +191,7 @@ give_user() {
 if [ -f /etc/i3/config ] && [ ! -f /etc/skel/.config/i3/config ]; then
   install -D -m 644 /etc/i3/config /etc/skel/.config/i3/config
   echo "exec_always --no-startup-id feh --bg-fill $WP" >> /etc/skel/.config/i3/config
+  echo "exec --no-startup-id nm-applet" >> /etc/skel/.config/i3/config
   give_user .config/i3/config 644
 fi
 EX=/usr/share/doc/bspwm/examples
@@ -198,6 +199,7 @@ if [ -f "$EX/bspwmrc" ] && [ ! -f /etc/skel/.config/bspwm/bspwmrc ]; then
   install -D -m 755 "$EX/bspwmrc" /etc/skel/.config/bspwm/bspwmrc
   install -D -m 644 "$EX/sxhkdrc" /etc/skel/.config/sxhkd/sxhkdrc
   echo "feh --bg-fill $WP &" >> /etc/skel/.config/bspwm/bspwmrc
+  echo "pgrep -x nm-applet >/dev/null || nm-applet &" >> /etc/skel/.config/bspwm/bspwmrc
   if command -v alacritty >/dev/null; then sed -i 's/urxvt/alacritty/' /etc/skel/.config/sxhkd/sxhkdrc; fi
   give_user .config/bspwm/bspwmrc 755
   give_user .config/sxhkd/sxhkdrc 644
@@ -205,6 +207,7 @@ fi
 if [ -f /usr/share/hypr/hyprland.conf ] && [ ! -f /etc/skel/.config/hypr/hyprland.conf ]; then
   install -D -m 644 /usr/share/hypr/hyprland.conf /etc/skel/.config/hypr/hyprland.conf
   echo "exec-once = swaybg -i $WP -m fill" >> /etc/skel/.config/hypr/hyprland.conf
+  echo "exec-once = nm-applet --indicator" >> /etc/skel/.config/hypr/hyprland.conf
   give_user .config/hypr/hyprland.conf 644
 fi
 # Écran de connexion LightDM : image Luna.

@@ -38,6 +38,7 @@ var brandConfigs = map[string]string{
 		"[org/mate/background]\npicture-filename='" + wallpaperPath + "'\n",
 	// sway : ce fichier est lu après la configuration par défaut.
 	"/etc/sway/config.d/luna-wallpaper.conf": "output * bg " + wallpaperPath + " fill\n",
+	"/etc/sway/config.d/luna-network.conf":   "exec nm-applet --indicator\n",
 	// KDE Plasma : script exécuté une fois par utilisateur au premier lancement.
 	"/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/luna-wallpaper.js": `var all = desktops();
 for (var i = 0; i < all.length; i++) {
