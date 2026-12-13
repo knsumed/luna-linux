@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna Linux</title>
+<meta name="claude:search" content="Website of Luna Linux, an Artix-based Linux distribution inspired by Princess Luna, with a text-mode installer. Six pages reached from the top menu: home, installer, desktops and init systems, look, philosophy, and how to get it. Deep blue night sky with a white moon and pale clouds. A distro website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Luna asleep on the clouds: deep blue sky, white moon, pale clouds at the bottom of the page. */
+:root {
+  color-scheme: dark;
+  --night: #182545;      /* sky, top */
+  --indigo: #273460;     /* sky, lower / raised surfaces */
+  --mane: #6C79AB;       /* borders, quiet text */
+  --periwinkle: #7EA8FC; /* accent: Luna's coat */
+  --moonlight: #DAE1F1;  /* text: cloud white */
+  --moon: #F7F8FB;       /* the moon disc */
+  --soft: #C0C9E1;       /* secondary text */
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body { margin: 0; background: linear-gradient(180deg, var(--night) 0%, #1D2A50 45%, var(--indigo) 100%); color: var(--moonlight); font: 400 17px/1.6 var(--body); position: relative; overflow-x: hidden; }
+canvas#sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+main, footer { position: relative; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; max-width: 62ch; }
+a { color: var(--periwinkle); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--moon); outline-offset: 3px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; padding: 72px 0 56px; }
+.moon { aspect-ratio: 1; width: min(100%, 420px); justify-self: center; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 38% 34%, #fff, var(--moon) 55%, #DED8E6);
+  box-shadow: 0 0 0 1px rgba(247,248,251,.5), 0 0 110px 18px rgba(156,177,219,.4); }
+.moon img { width: 62%; max-width: 100%; height: auto; display: block; }
+.eyebrow { font: 600 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--periwinkle); margin-bottom: 18px; }
+h1 { font-size: clamp(64px, 11vw, 132px); line-height: .86; font-weight: 700; font-style: italic; letter-spacing: -.02em; }
+.lede { font: 500 clamp(22px, 2.6vw, 28px)/1.3 var(--display); margin: 22px 0 18px; color: var(--moon); }
+.status { display: inline-block; margin-top: 26px; padding: 9px 14px; border: 1px solid var(--mane); border-radius: 4px; font: 400 14px/1.4 var(--mono); color: var(--moonlight); background: rgba(39,52,96,.75); }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--mane); border-bottom: 1px solid var(--mane); margin: 8px 0 72px; }
+.facts div { padding: 22px 20px 24px; border-left: 1px solid rgba(108,121,171,.5); }
+.facts div:first-child { border-left: 0; padding-left: 0; }
+.facts dt { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--periwinkle); margin-bottom: 10px; }
+.facts dd { margin: 0; font-size: 16px; line-height: 1.45; }
+dl { margin: 0; }
+
+section { margin-bottom: 80px; }
+h2 { font-size: clamp(34px, 4.6vw, 50px); font-weight: 700; line-height: 1.05; margin-bottom: 14px; }
+.intro { color: var(--soft); margin-bottom: 28px; }
+.creed blockquote { margin: 0 0 18px; font: italic 600 clamp(40px, 6.4vw, 78px)/1.02 var(--display); color: var(--moon); text-wrap: balance; }
+.creed p { color: var(--soft); }
+.shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-color: var(--mane) transparent; }
+.shots figure { flex: 0 0 min(760px, 86%); min-width: 0; margin: 0; scroll-snap-align: start; }
+.shots img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--mane); border-radius: 6px; }
+figcaption { font: 400 14px/1.4 var(--mono); color: var(--periwinkle); margin-top: 10px; }
+.nav { display: flex; gap: 10px; margin-top: 10px; }
+.nav button { font: 600 14px/1 var(--mono); color: var(--night); background: var(--periwinkle); border: 0; border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+.nav button:hover { background: var(--moon); }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 34px; }
+.steps h3 { font: 600 13px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--periwinkle); margin: 0 0 8px; }
+.steps p { font-size: 16px; color: var(--soft); }
+
+.term { overflow-x: auto; background: #111A33; border: 1px solid var(--mane); border-radius: 6px; padding: 22px 24px; }
+.term pre { margin: 0; font: 400 14px/1.2 var(--mono); color: var(--moonlight); }
+.term .b { color: var(--periwinkle); } .term .m { color: #fff; font-weight: 600; } .term .k { color: var(--periwinkle); font-weight: 600; }
+.note { font: 400 14px/1.5 var(--mono); color: var(--mane); margin-top: 12px; }
+
+.clouds { position: relative; height: 150px; margin-top: 40px;
+  background:
+    radial-gradient(ellipse 34% 95% at 12% 100%, #DAE1F1 62%, transparent 63%),
+    radial-gradient(ellipse 30% 80% at 40% 100%, #C0C9E1 62%, transparent 63%),
+    radial-gradient(ellipse 36% 100% at 68% 100%, #DAE1F1 62%, transparent 63%),
+    radial-gradient(ellipse 28% 70% at 94% 100%, #C0C9E1 62%, transparent 63%),
+    radial-gradient(ellipse 60% 55% at 50% 100%, #9CB1DB 62%, transparent 63%); }
+.ground { position: relative; background: #DAE1F1; }
+footer { padding-top: 26px; padding-bottom: 44px; font-size: 14px; color: #273460; }
+footer p { max-width: 80ch; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 40px; gap: 32px; }
+  .moon { width: min(72%, 300px); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .facts div:nth-child(n+3) { border-top: 1px solid rgba(108,121,171,.5); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) { .facts { grid-template-columns: minmax(0, 1fr); } .facts div { border-left: 0; padding-left: 0; border-top: 1px solid rgba(108,121,171,.5); } .facts div:first-child { border-top: 0; } }
+
+/* Navigation and pages */
+html { min-height: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; }
+.top { width: 100%; }
+
+.top { position: relative; max-width: 1040px; margin: 0 auto; padding: 18px 24px 0; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; font: italic 700 26px/1 var(--display); color: var(--moon); text-decoration: none; margin-right: auto; }
+.brand span { width: 34px; height: 34px; border-radius: 50%; background: var(--moon); display: grid; place-items: center; }
+.brand img { width: 62%; height: auto; display: block; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.top nav a { font: 600 13px/1 var(--mono); letter-spacing: .06em; color: var(--moonlight); text-decoration: none; padding: 9px 11px; border-radius: 4px; }
+.top nav a:hover { background: rgba(108,121,171,.35); }
+.top nav a[aria-current="page"] { background: var(--periwinkle); color: var(--night); }
+.page { display: none; }
+.page.on { display: block; }
+.pagehead { padding: 56px 0 36px; }
+.pagehead h1 { font-size: clamp(48px, 7.5vw, 88px); line-height: .95; }
+.pagehead p { margin-top: 18px; font: 500 clamp(20px, 2.2vw, 24px)/1.35 var(--display); color: var(--moon); }
+.more { display: inline-block; margin-top: 22px; font: 600 14px/1 var(--mono); color: var(--night); background: var(--periwinkle); padding: 12px 16px; border-radius: 4px; text-decoration: none; }
+.more:hover { background: var(--moon); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+th { text-align: left; font: 600 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--periwinkle); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--mane); white-space: nowrap; }
+td { padding: 12px 14px 12px 0; border-bottom: 1px solid rgba(108,121,171,.4); vertical-align: top; }
+td:first-child { font-weight: 600; color: var(--moon); white-space: nowrap; }
+td code, p code, li code { font: 400 14px/1 var(--mono); color: var(--moon); background: rgba(17,26,51,.7); padding: 2px 6px; border-radius: 3px; }
+.looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.looks figure { margin: 0; }
+.looks img { display: block; width: 100%; height: auto; border: 1px solid var(--mane); border-radius: 6px; }
+ol.build { margin: 0; padding-left: 22px; max-width: 66ch; display: grid; gap: 10px; }
+@media (max-width: 760px) { .looks { grid-template-columns: minmax(0, 1fr); } .brand { margin-right: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="top">
+  <a class="brand" href="#home"><span><img src="logo.png" alt=""></span>Luna</a>
+  <nav aria-label="Pages">
+    <a href="#home">Home</a><a href="#installer">Installer</a><a href="#desktops">Desktops</a><a href="#look">Look</a><a href="#philosophy">Philosophy</a><a href="#get-luna">Get Luna</a>
+  </nav>
+</div>
+<main>
+
+<div class="page" id="p-home">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Artix-based Linux</div>
+      <h1>Luna</h1>
+      <p class="lede">A small Linux for the night. No systemd, your choice of init, installed from the console.</p>
+      <p>Luna is built on Artix Linux and inspired by Princess Luna. The ISO carries only what it needs to boot and install; your desktop is downloaded fresh while it installs.</p>
+      <div class="status">In development. No ISO to download yet.</div>
+    </div>
+    <div class="moon"><img src="logo.png" alt="Luna logo: a crescent moon on a dark indigo cloud" width="820" height="936"></div>
+  </header>
+  <dl class="facts">
+    <div><dt>Base</dt><dd>Artix Linux, rolling release, pacman.</dd></div>
+    <div><dt>Init</dt><dd>OpenRC, runit, s6 or dinit. You choose.</dd></div>
+    <div><dt>Installer</dt><dd>Text mode, straight in the TTY.</dd></div>
+    <div><dt>ISO</dt><dd>Target size under 1.5 GB.</dd></div>
+  </dl>
+  <section class="creed">
+    <div class="eyebrow">Philosophy</div>
+    <blockquote>The point of it is to have fun.</blockquote>
+    <a class="more" href="#philosophy">Read the philosophy</a>
+  </section>
+  <section>
+    <h2>One menu, then Install</h2>
+    <p class="intro">The installer is a single screen. Go down the list, set each entry, confirm the summary.</p>
+    <div class="shots" tabindex="0"><figure><img src="02-menu.png" alt="Installer main menu with the Info panel" width="1906" height="1330"><figcaption>The main menu</figcaption></figure></div>
+    <a class="more" href="#installer">See the installer</a>
+  </section>
+</div>
+
+<div class="page" id="p-installer">
+  <header class="pagehead"><div class="eyebrow">Installer</div><h1>One menu, then Install</h1>
+  <p>luna-install runs in the TTY. Nothing touches the disk until you confirm the summary.</p></header>
+  <section>
+    <div class="shots" id="shots" tabindex="0">
+      <figure><img src="00-welcome.png" alt="Welcome screen with the Luna logo" width="1906" height="1330"><figcaption>Welcome screen</figcaption></figure>
+      <figure><img src="01-language.png" alt="Language list filtered by a search" width="1906" height="1330"><figcaption>Language, with search</figcaption></figure>
+      <figure><img src="02-menu.png" alt="Main menu with the Info panel" width="1906" height="1330"><figcaption>The main menu</figcaption></figure>
+      <figure><img src="06-disk.png" alt="Disk selection" width="1906" height="1330"><figcaption>Choosing a disk</figcaption></figure>
+      <figure><img src="04-init.png" alt="Init system selection" width="1906" height="1330"><figcaption>Choosing an init</figcaption></figure>
+      <figure><img src="05-desktop.png" alt="Choosing several desktops and window managers" width="1906" height="1330"><figcaption>Desktops and window managers</figcaption></figure>
+      <figure><img src="08-summary.png" alt="Summary before installing" width="1906" height="1330"><figcaption>Summary. Back is selected by default</figcaption></figure>
+      <figure><img src="09-progress.png" alt="Install progress" width="1906" height="1330"><figcaption>Install progress</figcaption></figure>
+      <figure><img src="10-finished.png" alt="Finished screen" width="1906" height="1330"><figcaption>Done</figcaption></figure>
+    </div>
+    <div class="nav"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+  </section>
+  <section>
+    <h2>What each entry does</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Entry</th><th>What you choose</th><th>Default</th></tr>
+      <tr><td>Internet connection</td><td>Check the connection or join a Wi-Fi network. Required: the system is downloaded.</td><td>Cable</td></tr>
+      <tr><td>Language</td><td>One language per country. Also sets keyboard and timezone.</td><td>English (United States)</td></tr>
+      <tr><td>Keyboard layout</td><td>One layout per country, applied at once.</td><td>us</td></tr>
+      <tr><td>Timezone</td><td>One timezone per country.</td><td>America/New_York</td></tr>
+      <tr><td>Disk</td><td>Whole disk, or manual partitions with cfdisk. Filesystem is ext4.</td><td>None, you must pick</td></tr>
+      <tr><td>Disk encryption</td><td>Optional LUKS passphrase asked at boot.</td><td>Off</td></tr>
+      <tr><td>Swap</td><td>zram, a 4 GB swap file, or none.</td><td>zram</td></tr>
+      <tr><td>Init system</td><td>OpenRC, runit, s6 or dinit.</td><td>OpenRC</td></tr>
+      <tr><td>Kernel</td><td>linux, linux-lts or linux-zen.</td><td>linux</td></tr>
+      <tr><td>Desktop / WM</td><td>One, several, or none.</td><td>None (console)</td></tr>
+      <tr><td>Recommended packages</td><td>Firefox, PipeWire sound, a terminal, a few tools.</td><td>On</td></tr>
+      <tr><td>Hostname</td><td>Name of the computer.</td><td>luna</td></tr>
+      <tr><td>User account</td><td>Your user and password. Root is locked.</td><td>None, you must set</td></tr>
+      <tr><td>doas / sudo</td><td>The command for admin tasks.</td><td>doas</td></tr>
+    </table></div>
+  </section>
+</div>
+
+<div class="page" id="p-desktops">
+  <header class="pagehead"><div class="eyebrow">Desktops and init</div><h1>Pick what you are curious about</h1>
+  <p>Desktops are not on the ISO. They are downloaded with pacman during the install, so you always get the current version.</p></header>
+  <section>
+    <h2>Desktops and window managers</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Name</th><th>Kind</th><th>Display</th><th>Login screen</th></tr>
+      <tr><td>KDE Plasma</td><td>Full desktop, highly configurable</td><td>Wayland</td><td>SDDM</td></tr>
+      <tr><td>GNOME</td><td>Full, clean desktop</td><td>Wayland</td><td>GDM</td></tr>
+      <tr><td>XFCE</td><td>Light, classic desktop</td><td>X11</td><td>LightDM</td></tr>
+      <tr><td>LXQt</td><td>Very light Qt desktop</td><td>X11</td><td>LightDM</td></tr>
+      <tr><td>Cinnamon</td><td>Classic desktop</td><td>X11</td><td>LightDM</td></tr>
+      <tr><td>MATE</td><td>Traditional, light desktop</td><td>X11</td><td>LightDM</td></tr>
+      <tr><td>i3</td><td>Tiling window manager</td><td>X11</td><td>ly</td></tr>
+      <tr><td>bspwm</td><td>Minimal tiling window manager</td><td>X11</td><td>ly</td></tr>
+      <tr><td>sway</td><td>Tiling, i3-compatible</td><td>Wayland</td><td>ly</td></tr>
+      <tr><td>Hyprland</td><td>Animated tiling window manager</td><td>Wayland</td><td>ly</td></tr>
+    </table></div>
+    <p class="note">With several choices, one login screen is installed: SDDM if Plasma is picked, else GDM with GNOME, else LightDM with any desktop, else ly. The graphics driver is detected automatically.</p>
+  </section>
+  <section>
+    <h2>Init systems</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Init</th><th>In short</th></tr>
+      <tr><td>OpenRC</td><td>Artix's default. Dependency-based, well documented, the most widely used.</td></tr>
+      <tr><td>runit</td><td>Very small and fast. Services are simple run scripts in directories.</td></tr>
+      <tr><td>s6</td><td>Modular supervision suite. Powerful, more advanced to manage.</td></tr>
+      <tr><td>dinit</td><td>Small, modern init with dependencies and a simple service syntax.</td></tr>
+    </table></div>
+    <p class="note">No systemd. The matching service packages are installed for the init you pick.</p>
+  </section>
+</div>
+
+<div class="page" id="p-look">
+  <header class="pagehead"><div class="eyebrow">Look</div><h1>Night, from boot to desktop</h1>
+  <p>The boot menu, the login screen and the wallpaper are set during the install.</p></header>
+  <section>
+    <div class="looks">
+      <figure><img src="look-grub.jpg" alt="Boot menu preview: Luna and her mark on a blue background" width="1120" height="630"><figcaption>Boot menu (mock-up)</figcaption></figure>
+      <figure><img src="look-login.jpg" alt="Login screen image: Luna in profile" width="1120" height="630"><figcaption>Login screen background</figcaption></figure>
+      <figure><img src="look-wallpaper.jpg" alt="Wallpaper: Nightmare Moon under a crescent moon" width="1120" height="630"><figcaption>Default wallpaper</figcaption></figure>
+    </div>
+    <p class="note">Artwork by fan artists; the login image is signed Nsaiuvqart, 2011.</p>
+  </section>
+  <section>
+    <h2>The mark, in text</h2>
+    <p class="intro">The same logo ships as ASCII for fastfetch and for the installer.</p>
+    <div class="term"><pre>                                         
+<span class="b">         </span><span class="b">*####***+::.</span>                    
+<span class="b">        </span><span class="b">:##############*+:</span>               <span class="k">luna@luna</span>
+<span class="b">         </span><span class="b">+##################+.</span>           ---------
+<span class="b">         </span><span class="b">.#####################:</span>         <span class="k">OS       </span>Luna Linux x86_64
+<span class="b">         </span><span class="b">+###############</span><span class="m">@@@</span><span class="b">#####.</span>       <span class="k">Kernel   </span>Linux
+<span class="b">         </span><span class="b">:################</span><span class="m">@@@@@</span><span class="b">###.</span>      <span class="k">Init     </span>OpenRC
+<span class="b">          </span><span class="b">:################</span><span class="m">@@@@@</span><span class="b">###</span>      <span class="k">Shell    </span>bash
+<span class="b"> </span><span class="b">.*###*.    +##############</span><span class="m">@@@@@@</span><span class="b">##*</span>     <span class="k">WM       </span>Hyprland
+<span class="b">.#######      +####</span><span class="m">@@</span><span class="b">####</span><span class="m">@@@@@@@@</span><span class="b">###.</span>    <span class="k">Terminal </span>kitty
+<span class="b">:#######.    .######</span><span class="m">@@@@@@@@@@@@</span><span class="b">####+</span>    
+<span class="b"> </span><span class="b">*#####*     #######</span><span class="m">@@@@@@@@@@@@</span><span class="b">#####</span>    
+<span class="b">  </span><span class="b">:+*+.     .#########</span><span class="m">@@@@@@@@</span><span class="b">#######.</span>   
+<span class="b">             </span><span class="b">########################:</span>   
+<span class="b">             </span><span class="b">:#######################:</span>   
+<span class="b">              </span><span class="b">.+#####*:  +###########:</span>   
+<span class="b">                  </span><span class="b">..       .:########:</span>   
+<span class="b">                     </span><span class="b">:+*+.  .########:</span>   
+<span class="b">                    </span><span class="b">*#####:  ########:</span>   
+<span class="b">                    </span><span class="b">:####*.  .#######.</span>   
+<span class="b">                               </span><span class="b">.:+++:</span>    </pre></div>
+    <p class="note">Example output. Values depend on your machine.</p>
+  </section>
+</div>
+
+<div class="page" id="p-philosophy">
+  <header class="pagehead creed"><div class="eyebrow">Philosophy</div>
+  <blockquote>The point of it is to have fun.</blockquote></header>
+  <section>
+    <div class="steps" style="margin-top:0">
+      <div><h3>Try things</h3><p>Pick the init you are curious about. Install a window manager you have never used. Install three and switch between them at login.</p></div>
+      <div><h3>Break things</h3><p>Luna is not trying to be the most serious distribution. If you break it, the installer takes a few minutes and one menu.</p></div>
+      <div><h3>Keep it small</h3><p>A small ISO, a console installer, and only what you asked for on the disk. The rest is yours to add.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="p-get-luna">
+  <header class="pagehead"><div class="eyebrow">Get Luna</div><h1>Not ready to download yet</h1>
+  <p>Luna is in development. There is no ISO to download yet, and the installer has only been run in simulation.</p></header>
+  <section>
+    <h2>Try the installer safely</h2>
+    <p class="intro">The installer has a demo mode with fake disks and networks. It writes nothing.</p>
+    <ol class="build">
+      <li>Install Go.</li>
+      <li>In the project folder, run <code>go build -o luna-install .</code></li>
+      <li>Run <code>./luna-install --demo</code></li>
+    </ol>
+  </section>
+  <section>
+    <h2>What Luna will need</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Item</th><th>Requirement</th></tr>
+      <tr><td>Processor</td><td>64-bit x86 (x86_64)</td></tr>
+      <tr><td>Firmware</td><td>UEFI or legacy BIOS</td></tr>
+      <tr><td>Internet</td><td>Required during the install, cable or Wi-Fi</td></tr>
+      <tr><td>USB stick</td><td>2 GB or more for the ISO</td></tr>
+    </table></div>
+  </section>
+</div>
+
+</main>
+<div class="clouds" aria-hidden="true"></div>
+<div class="ground">
+<footer>
+  <p>Luna is a fan-made project and is not affiliated with or endorsed by Hasbro. My Little Pony and Princess Luna are trademarks of Hasbro, Inc. Luna is based on Artix Linux and is not an official Artix project.</p>
+</footer>
+</div>
+<script>
+(function () {
+  var c = document.getElementById('sky'), x = c.getContext('2d');
+  function draw() {
+    c.width = c.height = 0;
+    var w = c.width = document.body.scrollWidth, h = c.height = document.body.scrollHeight, s = 7;
+    function r() { s = (s * 16807) % 2147483647; return s / 2147483647; }
+    var n = Math.round(w * h / 5200);
+    for (var i = 0; i < n; i++) {
+      var a = r(), big = a > 0.965;
+      x.fillStyle = 'rgba(' + (big ? '247,248,251' : '192,201,225') + ',' + (0.25 + r() * 0.6).toFixed(2) + ')';
+      x.beginPath(); x.arc(r() * w, r() * h, big ? 1.5 : 0.4 + r() * 0.7, 0, 6.3); x.fill();
+    }
+  }
+  // Pages: one view per #name.
+  var pages = ['home', 'installer', 'desktops', 'look', 'philosophy', 'get-luna'];
+  function route(scroll) {
+    var name = location.hash.slice(1);
+    if (pages.indexOf(name) < 0) name = 'home';
+    pages.forEach(function (p) { document.getElementById('p-' + p).classList.toggle('on', p === name); });
+    [].forEach.call(document.querySelectorAll('.top nav a'), function (a) {
+      if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (scroll) window.scrollTo(0, 0);
+    draw();
+  }
+  window.addEventListener('hashchange', function () { route(true); });
+  route(false);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 150); });
+  window.addEventListener('load', draw);
+  var sh = document.getElementById('shots');
+  function go(d) { sh.scrollBy({ left: d * sh.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  document.getElementById('prev').onclick = function () { go(-1); };
+  document.getElementById('next').onclick = function () { go(1); };
+  sh.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+})();
+</script>
+</body>
+</html>
