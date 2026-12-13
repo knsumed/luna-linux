@@ -1,0 +1,68 @@
+name: Build and publish the Luna ISO
+
+# Builds the ISO with iso/build.sh and attaches it to a GitHub release.
+# Push a tag such as v0.1.0, or run it by hand from the Actions tab.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (created if missing)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iso-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso squashfs-tools
+
+      - name: Test the installer
+        run: go test ./...
+
+      - name: Build the ISO
+        # /mnt has more free space than / on GitHub runners.
+        run: |
+          sudo mkdir -p /mnt/luna && sudo chown "$USER" /mnt/luna
+          sudo env "PATH=$PATH" "GOCACHE=$(go env GOCACHE)" "GOMODCACHE=$(go env GOMODCACHE)" \
+            WORK=/mnt/luna/work OUT=/mnt/luna/out ./iso/build.sh
+          sudo rm -rf /mnt/luna/work
+          ls -lh /mnt/luna/out
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /mnt/luna/out
+          sum=$(cut -d' ' -f1 ./*.iso.sha256)
+          notes=$(printf '%s\n\n%s\n\n%s\n' \
+            "Luna Linux ISO (Artix-based, OpenRC live). Boot it and the installer starts on its own on tty1. Works in BIOS and UEFI." \
+            "sha256: \`$sum\`" \
+            "The point of it is to have fun.")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" ./*.iso ./*.iso.sha256 --clobber
+          else
+            gh release create "$TAG" ./*.iso ./*.iso.sha256 \
+              --target "$GITHUB_SHA" --title "Luna ${TAG#v}" --notes "$notes"
+          fi
