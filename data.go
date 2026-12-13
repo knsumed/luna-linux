@@ -1,9 +1,12 @@
 package main
 
 import (
+	"net"
 	"os"
 	"os/exec"
+	"strconv"
 	"strings"
+	"time"
 )
 
 type Desktop struct {
@@ -128,19 +131,44 @@ func run(name string, args ...string) (string, error) {
 	return strings.TrimSpace(string(b)), err
 }
 
+// listDisks renvoie les disques où Luna peut s'installer : pas de lecteur
+// optique ni de disquette, pas de disque en lecture seule ou de moins de 4 Go,
+// et pas la clé USB depuis laquelle le live a démarré.
 func listDisks() []Disk {
 	if demo {
 		return []Disk{{"/dev/nvme0n1", "931.5G", "WD_BLACK SN770 1TB"}, {"/dev/sda", "465.8G", "Samsung SSD 870 EVO"}, {"/dev/sdb", "28.9G", "USB Flash Drive"}}
 	}
-	out, _ := run("lsblk", "-dnP", "-o", "PATH,SIZE,TYPE,MODEL")
+	bootDisk := ""
+	if src, err := run("findmnt", "-no", "SOURCE", "/run/artix/bootmnt"); err == nil && src != "" {
+		if pk, err := run("lsblk", "-no", "PKNAME", src); err == nil && pk != "" {
+			bootDisk = "/dev/" + strings.TrimSpace(strings.Split(pk, "\n")[0])
+		} else {
+			bootDisk = src
+		}
+	}
+	out, _ := run("lsblk", "-dnbP", "-o", "PATH,SIZE,TYPE,RO,MODEL")
 	var disks []Disk
 	for _, l := range strings.Split(out, "\n") {
 		f := parsePairs(l)
-		if f["TYPE"] == "disk" {
-			disks = append(disks, Disk{f["PATH"], f["SIZE"], f["MODEL"]})
+		size, _ := strconv.ParseInt(f["SIZE"], 10, 64)
+		name := strings.TrimPrefix(f["PATH"], "/dev/")
+		if f["TYPE"] != "disk" || f["RO"] == "1" || size < 4<<30 || f["PATH"] == bootDisk ||
+			strings.HasPrefix(name, "fd") || strings.HasPrefix(name, "zram") {
+			continue
 		}
+		disks = append(disks, Disk{f["PATH"], humanSize(size), f["MODEL"]})
 	}
 	return disks
+}
+
+func humanSize(b int64) string {
+	v, units := float64(b), []string{"B", "K", "M", "G", "T"}
+	i := 0
+	for v >= 1024 && i < len(units)-1 {
+		v /= 1024
+		i++
+	}
+	return strconv.FormatFloat(v, 'f', 1, 64) + units[i]
 }
 
 func listParts(disk string) []Disk {
@@ -203,8 +231,16 @@ func online() bool {
 	if demo {
 		return demoOnline
 	}
-	_, err := run("ping", "-c1", "-W3", "artixlinux.org")
-	return err == nil
+	if _, err := run("ping", "-c1", "-W3", "artixlinux.org"); err == nil {
+		return true
+	}
+	// Certains réseaux bloquent le ping : essayer une connexion HTTPS.
+	c, err := net.DialTimeout("tcp", "artixlinux.org:443", 5*time.Second)
+	if err != nil {
+		return false
+	}
+	c.Close()
+	return true
 }
 
 type Wifi struct{ SSID, Signal, Security string }

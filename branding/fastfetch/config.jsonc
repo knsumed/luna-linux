@@ -5,10 +5,10 @@
   "logo": {
     "type": "file",
     "source": "/usr/share/luna/logo.txt",
-    "color": { "1": "38;2;143;160;240", "2": "38;2;233;230;255" },
+    "color": { "1": "blue", "2": "white" },
     "padding": { "right": 3 }
   },
-  "display": { "separator": "  ", "color": { "keys": "38;2;143;160;240" } },
+  "display": { "separator": "  ", "color": { "keys": "blue" } },
   "modules": [
     "title", "separator", "os", "kernel", "initsystem", "packages", "shell",
     "de", "wm", "terminal", "cpu", "gpu", "memory", "disk", "break", "colors"

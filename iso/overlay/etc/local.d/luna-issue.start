@@ -1,0 +1,3 @@
+#!/bin/sh
+# Luna live : texte de connexion (le script live d'Artix le réécrit au démarrage).
+printf 'Luna Linux live (\\l)\n\nThe installer starts on tty1. Type luna-install to run it again.\n\n' > /etc/issue
