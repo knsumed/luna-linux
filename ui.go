@@ -6,7 +6,7 @@ import (
 	"github.com/gdamore/tcell/v2"
 )
 
-const version = "0.1.0"
+const version = "0.1.1"
 const menuW = 30 // largeur de la colonne de gauche
 
 type UI struct {
