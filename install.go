@@ -77,6 +77,11 @@ if grep -q GenuineIntel /proc/cpuinfo; then UCODE=intel-ucode; fi
 if grep -q AuthenticAMD /proc/cpuinfo; then UCODE=amd-ucode; fi
 basestrap /mnt base base-devel $BASE_PKGS $UCODE
 fstabgen -U /mnt > /mnt/etc/fstab
+# Si fstabgen a écrit des chemins /dev/... (pas d'UUID visibles), les remplacer.
+for dev in $(awk '$1 ~ "^/dev/" {print $1}' /mnt/etc/fstab); do
+  uuid=$(blkid -s UUID -o value "$dev" || true)
+  if [ -n "$uuid" ]; then sed -i "s|^$dev[[:space:]]|UUID=$uuid\t|" /mnt/etc/fstab; fi
+done
 `
 
 const scriptConfig = `
