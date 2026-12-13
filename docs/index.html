@@ -143,7 +143,7 @@ ol.build { margin: 0; padding-left: 22px; max-width: 66ch; display: grid; gap: 1
       <h1>Luna</h1>
       <p class="lede">A small Linux for the night. No systemd, your choice of init, installed from the console.</p>
       <p>Luna is built on Artix Linux and inspired by Princess Luna. The ISO carries only what it needs to boot and install; your desktop is downloaded fresh while it installs.</p>
-      <div class="status">In development. No ISO to download yet.</div>
+      <div class="status">In development. Build the ISO from source.</div>
     </div>
     <div class="moon"><img src="logo.png" alt="Luna logo: a crescent moon on a dark indigo cloud" width="820" height="936"></div>
   </header>
@@ -290,26 +290,33 @@ ol.build { margin: 0; padding-left: 22px; max-width: 66ch; display: grid; gap: 1
 </div>
 
 <div class="page" id="p-get-luna">
-  <header class="pagehead"><div class="eyebrow">Get Luna</div><h1>Not ready to download yet</h1>
-  <p>Luna is in development. There is no ISO to download yet, and the installer has only been run in simulation.</p></header>
+  <header class="pagehead"><div class="eyebrow">Get Luna</div><h1>Build the ISO yourself</h1>
+  <p>Luna is in development and there is no download yet. The ISO builds from the source in a few minutes, and boots to the installer on its own.</p></header>
+  <section>
+    <h2>Build the ISO</h2>
+    <p class="intro">On a Linux machine, as root, with <code>xorriso</code>, <code>squashfs-tools</code>, <code>go</code> and <code>curl</code> installed:</p>
+    <div class="term"><pre>git clone https://github.com/knsumed/luna-linux
+cd luna-linux
+iso/build.sh</pre></div>
+    <p class="note">The script downloads the official Artix base ISO, checks it, adds the Luna installer and look, and writes the ISO to iso/out/. It is about 1.2 GB.</p>
+  </section>
   <section>
     <h2>Try the installer safely</h2>
     <p class="intro">The installer has a demo mode with fake disks and networks. It writes nothing.</p>
-    <ol class="build">
-      <li>Install Go.</li>
-      <li>In the project folder, run <code>go build -o luna-install .</code></li>
-      <li>Run <code>./luna-install --demo</code></li>
-    </ol>
+    <div class="term"><pre>go build -o luna-install .
+./luna-install --demo</pre></div>
   </section>
   <section>
-    <h2>What Luna will need</h2>
+    <h2>What Luna needs</h2>
     <div class="tablewrap"><table>
       <tr><th>Item</th><th>Requirement</th></tr>
       <tr><td>Processor</td><td>64-bit x86 (x86_64)</td></tr>
       <tr><td>Firmware</td><td>UEFI or legacy BIOS</td></tr>
+      <tr><td>Disk</td><td>4 GB or more</td></tr>
       <tr><td>Internet</td><td>Required during the install, cable or Wi-Fi</td></tr>
       <tr><td>USB stick</td><td>2 GB or more for the ISO</td></tr>
     </table></div>
+    <p class="note">Source code: <a href="https://github.com/knsumed/luna-linux">github.com/knsumed/luna-linux</a></p>
   </section>
 </div>
 
