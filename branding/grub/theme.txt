@@ -1,0 +1,37 @@
+# Thème GRUB de Luna. Installé dans /boot/grub/themes/luna/ avec background.png.
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#293B79"
+
++ label {
+  left = 6%
+  top = 62%
+  text = "Luna"
+  color = "#E9E6FF"
+}
+
++ boot_menu {
+  left = 6%
+  top = 67%
+  width = 42%
+  height = 24%
+  item_color = "#B9BEF2"
+  selected_item_color = "#FFFFFF"
+  item_height = 28
+  item_spacing = 6
+  item_padding = 0
+  scrollbar = false
+}
+
++ progress_bar {
+  id = "__timeout__"
+  left = 6%
+  top = 93%
+  width = 42%
+  height = 18
+  text = "@TIMEOUT_NOTIFICATION_SHORT@"
+  text_color = "#E9E6FF"
+  fg_color = "#6F78D6"
+  bg_color = "#1F1B52"
+  border_color = "#6F78D6"
+}

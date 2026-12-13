@@ -1,0 +1,3 @@
+# Luna live : connexion automatique de root sur le premier terminal,
+# où l'installeur démarre tout seul (voir /root/.bash_profile).
+agetty_options="--autologin root --noclear"
